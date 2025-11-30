@@ -1,6 +1,7 @@
 package com.spendsense.authservice.controller;
 
-import com.spendsense.authservice.dto.UserDto;
+import com.spendsense.authservice.dto.UserRequestDto;
+import com.spendsense.authservice.dto.UserResponseDto;
 import com.spendsense.authservice.service.UserService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,12 +18,12 @@ public class UserController {
     }
 
     @GetMapping
-    public ResponseEntity<List<UserDto>> all() {
+    public ResponseEntity<List<UserResponseDto>> all() {
         return ResponseEntity.ok(userService.findAll());
     }
 
     @PostMapping
-    public ResponseEntity<UserDto> create(@RequestBody UserDto dto) {
+    public ResponseEntity<UserResponseDto> create(@RequestBody UserRequestDto dto) {
         return ResponseEntity.ok(userService.create(dto));
     }
 }

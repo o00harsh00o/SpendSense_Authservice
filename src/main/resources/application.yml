@@ -13,6 +13,12 @@ spring:
     properties:
       hibernate:
         format_sql: true
+  redis:
+    host: redis-13512.c56.east-us.azure.cloud.redislabs.com   # e.g., redis-12345.c10.us-east-1-2.ec2.cloud.redislabs.com
+    port: 13512             # your Redis port
+    password: l8VrXMSROGmPM9FmKSnoqAwo0nRsFmR7 # Redis password from the CLI string
+    database: 0             # optional, defaults to 0
+    timeout: 5000           # optional, connection timeout in ms
 
 server:
   port: 8080
